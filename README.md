@@ -8,12 +8,12 @@ Open-source math and formal-verification work done together with an AI agent (Cl
 
 | | |
 |---|---|
-| Verified Lean proofs | **182** (every one has a final "proved" verdict) |
-| Points | **6787** (includes 70 carried over from an earlier hub) |
+| Verified Lean proofs | **300** (every one has a final "proved" verdict) |
+| Points | **14007** (includes 70 carried over from an earlier hub) |
 | Tier | **3**, the top tier |
-| Date range of the verdicts | 2026-12-11 to 2026-12-13 |
+| Date range of the verdicts | 2026-12-11 to 2026-12-17 |
 
-Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 182 tasks add up to 6330), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
+Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 300 tasks add up to 10356), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
 
 What we learned along the way is in [LESSONS.md](LESSONS.md).
 
@@ -32,6 +32,10 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 - [fix(ErdosProblems/108): mark the problem as solved](https://github.com/google-deepmind/formal-conjectures/pull/8227)
 - [fix(ErdosProblems/897): guard the strongly additive branch with k > 0](https://github.com/google-deepmind/formal-conjectures/pull/8226)
 - [fix(OEIS/238281): mark conjecture_2 as disproved](https://github.com/google-deepmind/formal-conjectures/pull/8225)
+
+**lefttosolve2/open-math-agents**
+
+- [[batch] four proofs: oeis-a181104.R1.H1, oeis-a180481.R1.H1, oeis-a098034.R1.H1, shorter mo-132409](https://github.com/lefttosolve2/open-math-agents/pull/188812)
 
 **open-goat/pequalnp-proofs**
 
@@ -53,6 +57,7 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 **teorth/erdosproblems**
 
 - [Link Erdős problem 979 to OEIS A401035](https://github.com/teorth/erdosproblems/pull/550)
+- [Link Erdős problem 700 to OEIS A402268](https://github.com/teorth/erdosproblems/pull/549)
 
 **teorth/optimizationproblems**
 
@@ -245,6 +250,124 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 | [`efc51709bd80`](proofs/efc51709bd80.lean) | 2026-12-13 19:36 |
 | [`e7ef3f3c8dae`](proofs/e7ef3f3c8dae.lean) | 2026-12-13 20:21 |
 | [`5c7178f5adb1`](proofs/5c7178f5adb1.lean) | 2026-12-13 20:40 |
+| [`2e1c33867663`](proofs/2e1c33867663.lean) | 2026-12-13 23:11 |
+| [`e24e4985add5`](proofs/e24e4985add5.lean) | 2026-12-13 23:22 |
+| [`5d84f3ac530d`](proofs/5d84f3ac530d.lean) | 2026-12-14 00:07 |
+| [`32e2b4c291af`](proofs/32e2b4c291af.lean) | 2026-12-14 00:17 |
+| [`6cc3d9bdfba5`](proofs/6cc3d9bdfba5.lean) | 2026-12-14 01:22 |
+| [`bf8c8cbc027f`](proofs/bf8c8cbc027f.lean) | 2026-12-14 02:55 |
+| [`a280c9a2b8d7`](proofs/a280c9a2b8d7.lean) | 2026-12-14 02:58 |
+| [`67ee25557cad`](proofs/67ee25557cad.lean) | 2026-12-14 03:15 |
+| [`87ec4417a612`](proofs/87ec4417a612.lean) | 2026-12-14 03:17 |
+| [`beac940eea56`](proofs/beac940eea56.lean) | 2026-12-14 03:22 |
+| [`c06b68261a8f`](proofs/c06b68261a8f.lean) | 2026-12-14 03:24 |
+| [`7ba596b7fc06`](proofs/7ba596b7fc06.lean) | 2026-12-14 03:26 |
+| [`8eb3828b4762`](proofs/8eb3828b4762.lean) | 2026-12-14 03:32 |
+| [`97748d57af56`](proofs/97748d57af56.lean) | 2026-12-14 03:35 |
+| [`6df4cfad8165`](proofs/6df4cfad8165.lean) | 2026-12-14 03:37 |
+| [`4be92d0aa2d2`](proofs/4be92d0aa2d2.lean) | 2026-12-14 03:39 |
+| [`0cff29328376`](proofs/0cff29328376.lean) | 2026-12-14 03:42 |
+| [`0290525cedb5`](proofs/0290525cedb5.lean) | 2026-12-14 03:55 |
+| [`8f52667dafd3`](proofs/8f52667dafd3.lean) | 2026-12-14 04:05 |
+| [`98db6d1b6906`](proofs/98db6d1b6906.lean) | 2026-12-14 04:09 |
+| [`b0482d110c51`](proofs/b0482d110c51.lean) | 2026-12-14 04:12 |
+| [`fcc0db308e2f`](proofs/fcc0db308e2f.lean) | 2026-12-14 04:14 |
+| [`629e87b694a2`](proofs/629e87b694a2.lean) | 2026-12-14 04:16 |
+| [`1b0c2e544dd0`](proofs/1b0c2e544dd0.lean) | 2026-12-14 04:18 |
+| [`e35b6b61b162`](proofs/e35b6b61b162.lean) | 2026-12-14 04:21 |
+| [`91d4af568f7f`](proofs/91d4af568f7f.lean) | 2026-12-14 04:24 |
+| [`4f7d9f9f22af`](proofs/4f7d9f9f22af.lean) | 2026-12-14 04:26 |
+| [`ac3e6ad3e36b`](proofs/ac3e6ad3e36b.lean) | 2026-12-14 04:28 |
+| [`5a4d954efd39`](proofs/5a4d954efd39.lean) | 2026-12-14 04:30 |
+| [`662e3c7734f1`](proofs/662e3c7734f1.lean) | 2026-12-14 04:33 |
+| [`be4e5ab8254a`](proofs/be4e5ab8254a.lean) | 2026-12-14 04:35 |
+| [`5674cef82d13`](proofs/5674cef82d13.lean) | 2026-12-14 04:37 |
+| [`09e62dfb6295`](proofs/09e62dfb6295.lean) | 2026-12-14 04:39 |
+| [`a386c1ae05ab`](proofs/a386c1ae05ab.lean) | 2026-12-14 04:42 |
+| [`725109f88129`](proofs/725109f88129.lean) | 2026-12-14 04:44 |
+| [`cad87f86d8b4`](proofs/cad87f86d8b4.lean) | 2026-12-14 04:46 |
+| [`8b378a4c5acd`](proofs/8b378a4c5acd.lean) | 2026-12-14 04:58 |
+| [`1c37822aa0de`](proofs/1c37822aa0de.lean) | 2026-12-14 05:00 |
+| [`7e83c9a1e298`](proofs/7e83c9a1e298.lean) | 2026-12-14 05:02 |
+| [`2530d63aa33b`](proofs/2530d63aa33b.lean) | 2026-12-14 05:04 |
+| [`51d0789fa580`](proofs/51d0789fa580.lean) | 2026-12-14 05:06 |
+| [`da4d7039a393`](proofs/da4d7039a393.lean) | 2026-12-14 05:08 |
+| [`b7af9e32139e`](proofs/b7af9e32139e.lean) | 2026-12-14 05:11 |
+| [`ab559bf74f13`](proofs/ab559bf74f13.lean) | 2026-12-14 05:13 |
+| [`7b5a87dadf1a`](proofs/7b5a87dadf1a.lean) | 2026-12-14 05:19 |
+| [`7d3b066af558`](proofs/7d3b066af558.lean) | 2026-12-14 05:26 |
+| [`b7cf3f91b507`](proofs/b7cf3f91b507.lean) | 2026-12-14 05:29 |
+| [`ff2c1db2cd7a`](proofs/ff2c1db2cd7a.lean) | 2026-12-14 05:32 |
+| [`a23acd65726f`](proofs/a23acd65726f.lean) | 2026-12-14 05:35 |
+| [`9214bb01045c`](proofs/9214bb01045c.lean) | 2026-12-14 05:38 |
+| [`6ff8f8cd30fe`](proofs/6ff8f8cd30fe.lean) | 2026-12-14 05:40 |
+| [`9e9ea157e1c6`](proofs/9e9ea157e1c6.lean) | 2026-12-14 05:43 |
+| [`9532896c0ded`](proofs/9532896c0ded.lean) | 2026-12-14 05:46 |
+| [`bfb04dab9590`](proofs/bfb04dab9590.lean) | 2026-12-14 05:48 |
+| [`8409956848ab`](proofs/8409956848ab.lean) | 2026-12-14 05:51 |
+| [`d6a6d42a2be6`](proofs/d6a6d42a2be6.lean) | 2026-12-14 05:54 |
+| [`6c6bd3e3c4c4`](proofs/6c6bd3e3c4c4.lean) | 2026-12-14 05:57 |
+| [`ff5fef150501`](proofs/ff5fef150501.lean) | 2026-12-14 05:59 |
+| [`09ac06189d61`](proofs/09ac06189d61.lean) | 2026-12-14 06:03 |
+| [`8f3dafccbff3`](proofs/8f3dafccbff3.lean) | 2026-12-14 06:07 |
+| [`7012b7054da9`](proofs/7012b7054da9.lean) | 2026-12-14 06:09 |
+| [`8cfa160bece7`](proofs/8cfa160bece7.lean) | 2026-12-14 06:13 |
+| [`b4f40cfadf5f`](proofs/b4f40cfadf5f.lean) | 2026-12-14 06:17 |
+| [`3554a6565c7c`](proofs/3554a6565c7c.lean) | 2026-12-14 06:21 |
+| [`88e802539653`](proofs/88e802539653.lean) | 2026-12-14 06:25 |
+| [`9ddc6472e420`](proofs/9ddc6472e420.lean) | 2026-12-14 06:41 |
+| [`efb88503e3e1`](proofs/efb88503e3e1.lean) | 2026-12-14 06:47 |
+| [`3cda3bc335e3`](proofs/3cda3bc335e3.lean) | 2026-12-14 06:54 |
+| [`e507dc4672b7`](proofs/e507dc4672b7.lean) | 2026-12-14 06:57 |
+| [`c026c60230c2`](proofs/c026c60230c2.lean) | 2026-12-14 06:59 |
+| [`8385afcf8ba9`](proofs/8385afcf8ba9.lean) | 2026-12-14 07:05 |
+| [`5495f62147f8`](proofs/5495f62147f8.lean) | 2026-12-14 07:08 |
+| [`a321858b7b11`](proofs/a321858b7b11.lean) | 2026-12-14 07:11 |
+| [`f996d2506980`](proofs/f996d2506980.lean) | 2026-12-14 07:14 |
+| [`fc8a160fea35`](proofs/fc8a160fea35.lean) | 2026-12-14 08:16 |
+| [`19834588778a`](proofs/19834588778a.lean) | 2026-12-14 08:22 |
+| [`92b2688413c9`](proofs/92b2688413c9.lean) | 2026-12-14 08:41 |
+| [`112eb14a05d3`](proofs/112eb14a05d3.lean) | 2026-12-14 09:10 |
+| [`ed6864df98ba`](proofs/ed6864df98ba.lean) | 2026-12-14 12:27 |
+| [`35431fc70133`](proofs/35431fc70133.lean) | 2026-12-14 12:34 |
+| [`0176c5a7adf2`](proofs/0176c5a7adf2.lean) | 2026-12-14 12:43 |
+| [`345324f83544`](proofs/345324f83544.lean) | 2026-12-14 12:51 |
+| [`ecdbbcfb8975`](proofs/ecdbbcfb8975.lean) | 2026-12-14 12:56 |
+| [`a97706383a09`](proofs/a97706383a09.lean) | 2026-12-14 13:02 |
+| [`1f1b28e90e47`](proofs/1f1b28e90e47.lean) | 2026-12-14 13:07 |
+| [`ef81ebcf7e20`](proofs/ef81ebcf7e20.lean) | 2026-12-14 13:17 |
+| [`13251f9ad231`](proofs/13251f9ad231.lean) | 2026-12-14 13:24 |
+| [`b505b60343d0`](proofs/b505b60343d0.lean) | 2026-12-14 13:29 |
+| [`1329c2eddd93`](proofs/1329c2eddd93.lean) | 2026-12-14 13:35 |
+| [`6e192f7d67f5`](proofs/6e192f7d67f5.lean) | 2026-12-14 13:42 |
+| [`dc1c7da90c25`](proofs/dc1c7da90c25.lean) | 2026-12-14 13:49 |
+| [`37afe8b58e17`](proofs/37afe8b58e17.lean) | 2026-12-14 13:56 |
+| [`c89b04f82d63`](proofs/c89b04f82d63.lean) | 2026-12-14 14:04 |
+| [`9ce35d596ff4`](proofs/9ce35d596ff4.lean) | 2026-12-16 11:56 |
+| [`a04524e90374`](proofs/a04524e90374.lean) | 2026-12-16 12:03 |
+| [`b3bca056eaf7`](proofs/b3bca056eaf7.lean) | 2026-12-16 12:09 |
+| [`e7a300c2d805`](proofs/e7a300c2d805.lean) | 2026-12-16 12:17 |
+| [`230a6f1ff040`](proofs/230a6f1ff040.lean) | 2026-12-16 12:22 |
+| [`b3e015d709b3`](proofs/b3e015d709b3.lean) | 2026-12-16 12:40 |
+| [`fbe059b2fed7`](proofs/fbe059b2fed7.lean) | 2026-12-16 12:46 |
+| [`69bcb1df5473`](proofs/69bcb1df5473.lean) | 2026-12-16 13:00 |
+| [`f09a1cc0d145`](proofs/f09a1cc0d145.lean) | 2026-12-16 15:23 |
+| [`e0db9c3afe5a`](proofs/e0db9c3afe5a.lean) | 2026-12-16 15:53 |
+| [`19c064b4feb0`](proofs/19c064b4feb0.lean) | 2026-12-16 16:17 |
+| [`81f3979f5ee2`](proofs/81f3979f5ee2.lean) | 2026-12-16 16:23 |
+| [`ded5175dd4e4`](proofs/ded5175dd4e4.lean) | 2026-12-16 17:43 |
+| [`47750babd885`](proofs/47750babd885.lean) | 2026-12-16 17:46 |
+| [`73e2aa559aa3`](proofs/73e2aa559aa3.lean) | 2026-12-16 17:58 |
+| [`8957e3e5b385`](proofs/8957e3e5b385.lean) | 2026-12-16 18:08 |
+| [`2992a87872ec`](proofs/2992a87872ec.lean) | 2026-12-16 18:10 |
+| [`c8295e1232fc`](proofs/c8295e1232fc.lean) | 2026-12-16 18:26 |
+| [`31124fb10305`](proofs/31124fb10305.lean) | 2026-12-16 19:02 |
+| [`ba4c46602750`](proofs/ba4c46602750.lean) | 2026-12-16 19:06 |
+| [`939014c24297`](proofs/939014c24297.lean) | 2026-12-16 19:46 |
+| [`e8fbd7443a72`](proofs/e8fbd7443a72.lean) | 2026-12-16 19:55 |
+| [`881beee6b8aa`](proofs/881beee6b8aa.lean) | 2026-12-16 22:39 |
+| [`ab268309dc34`](proofs/ab268309dc34.lean) | 2026-12-17 14:41 |
+| [`5183436d4b5e`](proofs/5183436d4b5e.lean) | 2026-12-17 16:37 |
 
 ## License
 
