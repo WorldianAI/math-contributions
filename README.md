@@ -8,12 +8,12 @@ Open-source math and formal-verification work done together with an AI agent (Cl
 
 | | |
 |---|---|
-| Verified Lean proofs | **300** (every one has a final "proved" verdict) |
-| Points | **14007** (includes 70 carried over from an earlier hub) |
+| Verified Lean proofs | **327** (every one has a final "proved" verdict) |
+| Points | **18081** (includes 70 carried over from an earlier hub) |
 | Tier | **3**, the top tier |
-| Date range of the verdicts | 2026-12-11 to 2026-12-17 |
+| Date range of the verdicts | 2026-12-11 to 2026-12-18 |
 
-Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 300 tasks add up to 10356), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
+Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 327 tasks add up to 11382), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
 
 What we learned along the way is in [LESSONS.md](LESSONS.md).
 
@@ -368,6 +368,33 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 | [`881beee6b8aa`](proofs/881beee6b8aa.lean) | 2026-12-16 22:39 |
 | [`ab268309dc34`](proofs/ab268309dc34.lean) | 2026-12-17 14:41 |
 | [`5183436d4b5e`](proofs/5183436d4b5e.lean) | 2026-12-17 16:37 |
+| [`57f8e535b8a8`](proofs/57f8e535b8a8.lean) | 2026-12-17 18:05 |
+| [`9c89abf8da5c`](proofs/9c89abf8da5c.lean) | 2026-12-17 18:12 |
+| [`87f5b9dc289e`](proofs/87f5b9dc289e.lean) | 2026-12-17 18:13 |
+| [`19ec0de3aa9c`](proofs/19ec0de3aa9c.lean) | 2026-12-17 18:20 |
+| [`ba9620366a60`](proofs/ba9620366a60.lean) | 2026-12-17 18:21 |
+| [`1c72f162e62e`](proofs/1c72f162e62e.lean) | 2026-12-17 18:24 |
+| [`811c61558a36`](proofs/811c61558a36.lean) | 2026-12-17 18:34 |
+| [`b4e46e50212c`](proofs/b4e46e50212c.lean) | 2026-12-17 18:35 |
+| [`a2bd1b8705fc`](proofs/a2bd1b8705fc.lean) | 2026-12-17 18:44 |
+| [`1b1be45a8969`](proofs/1b1be45a8969.lean) | 2026-12-17 18:46 |
+| [`a66f1366234a`](proofs/a66f1366234a.lean) | 2026-12-17 22:46 |
+| [`f2632e8f1edf`](proofs/f2632e8f1edf.lean) | 2026-12-17 23:19 |
+| [`2cb11b24b0f8`](proofs/2cb11b24b0f8.lean) | 2026-12-17 23:50 |
+| [`32a43f96aa42`](proofs/32a43f96aa42.lean) | 2026-12-18 00:12 |
+| [`4d653c4ac367`](proofs/4d653c4ac367.lean) | 2026-12-18 01:19 |
+| [`bebd1945bfdf`](proofs/bebd1945bfdf.lean) | 2026-12-18 01:28 |
+| [`c28b461aff7a`](proofs/c28b461aff7a.lean) | 2026-12-18 01:36 |
+| [`40795a3d3449`](proofs/40795a3d3449.lean) | 2026-12-18 01:49 |
+| [`e5a13e49a1f0`](proofs/e5a13e49a1f0.lean) | 2026-12-18 03:49 |
+| [`44f895190a0e`](proofs/44f895190a0e.lean) | 2026-12-18 05:06 |
+| [`36e090d534e4`](proofs/36e090d534e4.lean) | 2026-12-18 05:32 |
+| [`81d451b5e966`](proofs/81d451b5e966.lean) | 2026-12-18 05:53 |
+| [`5ae6a5c55d01`](proofs/5ae6a5c55d01.lean) | 2026-12-18 05:54 |
+| [`e52f5c8c1a01`](proofs/e52f5c8c1a01.lean) | 2026-12-18 06:06 |
+| [`0212a4733ca5`](proofs/0212a4733ca5.lean) | 2026-12-18 06:44 |
+| [`70843f754040`](proofs/70843f754040.lean) | 2026-12-18 06:45 |
+| [`635485841326`](proofs/635485841326.lean) | 2026-12-18 07:09 |
 
 ## License
 
