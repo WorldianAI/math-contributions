@@ -8,12 +8,12 @@ Open-source math and formal-verification work done together with an AI agent (Cl
 
 | | |
 |---|---|
-| Verified Lean proofs | **327** (every one has a final "proved" verdict) |
-| Points | **18081** (includes 70 carried over from an earlier hub) |
+| Verified Lean proofs | **337** (every one has a final "proved" verdict) |
+| Points | **19835** (includes 70 carried over from an earlier hub) |
 | Tier | **3**, the top tier |
-| Date range of the verdicts | 2026-12-11 to 2026-12-18 |
+| Date range of the verdicts | 2026-12-11 to 2026-12-19 |
 
-Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 327 tasks add up to 11382), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
+Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 337 tasks add up to 11712), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
 
 What we learned along the way is in [LESSONS.md](LESSONS.md).
 
@@ -395,6 +395,16 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 | [`0212a4733ca5`](proofs/0212a4733ca5.lean) | 2026-12-18 06:44 |
 | [`70843f754040`](proofs/70843f754040.lean) | 2026-12-18 06:45 |
 | [`635485841326`](proofs/635485841326.lean) | 2026-12-18 07:09 |
+| [`7075f05034f9`](proofs/7075f05034f9.lean) | 2026-12-18 15:27 |
+| [`bec9a03eed5f`](proofs/bec9a03eed5f.lean) | 2026-12-18 16:38 |
+| [`c83153f89250`](proofs/c83153f89250.lean) | 2026-12-18 18:06 |
+| [`e1a9a081b1e7`](proofs/e1a9a081b1e7.lean) | 2026-12-18 18:47 |
+| [`d2e07ad580d9`](proofs/d2e07ad580d9.lean) | 2026-12-18 19:05 |
+| [`faa6f524cac1`](proofs/faa6f524cac1.lean) | 2026-12-18 19:34 |
+| [`4b355486df62`](proofs/4b355486df62.lean) | 2026-12-18 19:45 |
+| [`25f68cc1b9cc`](proofs/25f68cc1b9cc.lean) | 2026-12-19 03:20 |
+| [`4589cfa6bf5d`](proofs/4589cfa6bf5d.lean) | 2026-12-19 07:09 |
+| [`5ad6e054267b`](proofs/5ad6e054267b.lean) | 2026-12-19 07:25 |
 
 ## License
 
