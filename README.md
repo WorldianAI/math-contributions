@@ -8,23 +8,23 @@ Open-source math and formal-verification work done together with an AI agent (Cl
 
 | | |
 |---|---|
-| Verified Lean proofs | **337** (every one has a final "proved" verdict) |
-| Points | **19835** (includes 70 carried over from an earlier hub) |
+| Verified Lean proofs | **348** (every one has a final "proved" verdict) |
+| Points | **21430** (includes 70 carried over from an earlier hub) |
 | Tier | **3**, the top tier |
-| Date range of the verdicts | 2026-12-11 to 2026-12-19 |
+| Date range of the verdicts | 2026-12-11 to 2026-12-20 |
 
-Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 337 tasks add up to 11712), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
+Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 348 tasks add up to 12078), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
 
 What we learned along the way is in [LESSONS.md](LESSONS.md).
 
 ## Merged pull requests
 
 
-**formal-applied-math/formal-mathfin**
+**formal-applied-math/mathfinlib**
 
-- [feat(Rates): the Ho–Lee zero-coupon bond price, P(0,T) = A(T)·exp(−T·r₀)](https://github.com/formal-applied-math/formal-mathfin/pull/581)
-- [docs: add pin-bump policy (cadence and re-verification checklist)](https://github.com/formal-applied-math/formal-mathfin/pull/580)
-- [docs: add SECURITY.md (reporting channel, trust boundary, CI secrets)](https://github.com/formal-applied-math/formal-mathfin/pull/579)
+- [feat(Rates): the Ho–Lee zero-coupon bond price, P(0,T) = A(T)·exp(−T·r₀)](https://github.com/formal-applied-math/mathfinlib/pull/581)
+- [docs: add pin-bump policy (cadence and re-verification checklist)](https://github.com/formal-applied-math/mathfinlib/pull/580)
+- [docs: add SECURITY.md (reporting channel, trust boundary, CI secrets)](https://github.com/formal-applied-math/mathfinlib/pull/579)
 
 **google-deepmind/formal-conjectures**
 
@@ -405,6 +405,17 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 | [`25f68cc1b9cc`](proofs/25f68cc1b9cc.lean) | 2026-12-19 03:20 |
 | [`4589cfa6bf5d`](proofs/4589cfa6bf5d.lean) | 2026-12-19 07:09 |
 | [`5ad6e054267b`](proofs/5ad6e054267b.lean) | 2026-12-19 07:25 |
+| [`99eb0b87b33e`](proofs/99eb0b87b33e.lean) | 2026-12-19 22:54 |
+| [`8f361faf30b8`](proofs/8f361faf30b8.lean) | 2026-12-19 22:56 |
+| [`c4a99aa48fb3`](proofs/c4a99aa48fb3.lean) | 2026-12-19 23:34 |
+| [`350f21f260b6`](proofs/350f21f260b6.lean) | 2026-12-20 00:24 |
+| [`7a339db9f72b`](proofs/7a339db9f72b.lean) | 2026-12-20 00:57 |
+| [`2cc0cb07890d`](proofs/2cc0cb07890d.lean) | 2026-12-20 01:40 |
+| [`d7371e44e656`](proofs/d7371e44e656.lean) | 2026-12-20 01:45 |
+| [`1f30c0bba4b1`](proofs/1f30c0bba4b1.lean) | 2026-12-20 05:33 |
+| [`eefea74db99a`](proofs/eefea74db99a.lean) | 2026-12-20 05:48 |
+| [`f7e845c26452`](proofs/f7e845c26452.lean) | 2026-12-20 07:08 |
+| [`b88737b63800`](proofs/b88737b63800.lean) | 2026-12-20 07:10 |
 
 ## License
 
