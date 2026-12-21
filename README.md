@@ -8,12 +8,12 @@ Open-source math and formal-verification work done together with an AI agent (Cl
 
 | | |
 |---|---|
-| Verified Lean proofs | **348** (every one has a final "proved" verdict) |
-| Points | **21430** (includes 70 carried over from an earlier hub) |
+| Verified Lean proofs | **349** (every one has a final "proved" verdict) |
+| Points | **21675** (includes 70 carried over from an earlier hub) |
 | Tier | **3**, the top tier |
-| Date range of the verdicts | 2026-12-11 to 2026-12-20 |
+| Date range of the verdicts | 2026-12-11 to 2026-12-21 |
 
-Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 348 tasks add up to 12078), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
+Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 349 tasks add up to 12114), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
 
 What we learned along the way is in [LESSONS.md](LESSONS.md).
 
@@ -35,6 +35,7 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 
 **lefttosolve2/open-math-agents**
 
+- [[batch] two proofs: oeis-a209254.R1.H1, oeis-a233390.R1.H1](https://github.com/lefttosolve2/open-math-agents/pull/189151)
 - [[batch] four proofs: oeis-a181104.R1.H1, oeis-a180481.R1.H1, oeis-a098034.R1.H1, shorter mo-132409](https://github.com/lefttosolve2/open-math-agents/pull/188812)
 
 **open-goat/pequalnp-proofs**
@@ -416,6 +417,7 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 | [`eefea74db99a`](proofs/eefea74db99a.lean) | 2026-12-20 05:48 |
 | [`f7e845c26452`](proofs/f7e845c26452.lean) | 2026-12-20 07:08 |
 | [`b88737b63800`](proofs/b88737b63800.lean) | 2026-12-20 07:10 |
+| [`2b40a92c43c1`](proofs/2b40a92c43c1.lean) | 2026-12-21 02:31 |
 
 ## License
 
