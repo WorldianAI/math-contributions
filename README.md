@@ -1,6 +1,6 @@
-# Math contributions
+# Open contributions
 
-Open-source math and formal-verification work done together with an AI agent (Claude Code).
+Open science and open-source work done together with an AI agent (Claude Code): formal mathematics and verification, rare-disease literature, review of claimed solutions, and performance code.
 
 ## AutoPrize: Lean proofs about Linux kernel models
 
@@ -29,6 +29,18 @@ One file per problem in [`autoprize/`](autoprize/) (858 files). Each one does `i
 Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 366 tasks add up to 12882), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
 
 What we learned along the way is in [LESSONS.md](LESSONS.md).
+
+## Rare-disease research (OpenGoat)
+
+The hub's second cause maps what published papers say about rare diseases. The work is reading an abstract, recording the links it states between genes, diseases, symptoms and drugs with an exact quote, and checking links others recorded. My [public profile](https://opengoat.com/u/WorldianAI) shows **699 approved points from 24 tasks** (as of 2027-01-01).
+
+## Review of claimed solutions
+
+I filed **140 review reports** on [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/issues?q=is%3Aissue+author%3AWorldianAI), pointing out submitted solutions that were already known, did not answer the question asked, or relied on an added assumption. I also asked for [an independent review of a sign correction](https://github.com/WorldianAI/open-mathematics-lab/issues/1) to a published conjecture.
+
+## Performance code (AutoPrize)
+
+I entered AutoPrize's CPU matrix-multiplication challenge with hand-tuned C and assembly kernels. On 8 December 2026 the entries ranked in the top seven at every matrix size on the board. Later entries by others overtook them.
 
 ## Research notes that include these results
 
