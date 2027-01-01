@@ -1,0 +1,143 @@
+/-
+  AutoPrize (autoprize.org), problem linux-kvm-coalesced-mmio-zone-ring-fsm
+  Accepted 2026-12-31, proof id 59824, first solver
+  `Spec` is the problem statement file published by AutoPrize.
+-/
+import Spec
+set_option linter.unusedSimpArgs false
+set_option linter.unusedVariables false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 4000
+namespace Autoprize
+theorem AllZonesPos_mem (l : List MmioZone) (e : MmioZone) (h : AllZonesPos l) (hm : e ∈ l) : 0 < e.size := by
+  induction l <;> first | grind [AllZonesPos] | grind (splits := 20) [AllZonesPos, Option.isSome]
+theorem AllZonesPos_append (l m : List MmioZone) : AllZonesPos (l ++ m) ↔ AllZonesPos l ∧ AllZonesPos m := by
+  induction l <;> first | grind [AllZonesPos] | grind (splits := 20) [AllZonesPos, Option.isSome]
+theorem removeExactZone_len_le (addr size : Nat) (l : List MmioZone) : (removeExactZone addr size l).length ≤ l.length := by
+  induction l <;> first | grind [removeExactZone] | grind (splits := 20) [removeExactZone, Option.isSome]
+theorem removeExactZone_sub (addr size : Nat) (l : List MmioZone) (x : MmioZone) (h : x ∈ removeExactZone addr size l) : x ∈ l := by
+  induction l <;> first | grind [removeExactZone] | grind (splits := 20) [removeExactZone, Option.isSome]
+theorem AllZonesPos_removeExactZone_p (addr size : Nat) (l : List MmioZone) (h : AllZonesPos l) : AllZonesPos (removeExactZone addr size l) := by
+  induction l <;> first | grind [removeExactZone, AllZonesPos, removeExactZone_sub] | grind (splits := 20) [removeExactZone, AllZonesPos, removeExactZone_sub, Option.isSome]
+theorem PairwiseDisjointZones_removeExactZone_p (addr size : Nat) (l : List MmioZone) (h : PairwiseDisjointZones l) : PairwiseDisjointZones (removeExactZone addr size l) := by
+  induction l <;> first | grind [removeExactZone, PairwiseDisjointZones, removeExactZone_sub] | grind (splits := 20) [removeExactZone, PairwiseDisjointZones, removeExactZone_sub, Option.isSome]
+theorem AllZonesPos_cat (l m : List MmioZone) : AllZonesPos (l ++ m) ↔ AllZonesPos l ∧ AllZonesPos m := by
+  induction l <;> first | grind [AllZonesPos] | grind (splits := 20) [AllZonesPos, Option.isSome]
+theorem overlapsAny_gx (z : MmioZone) (l : List MmioZone) : overlapsAny z l = true ↔ ∃ x ∈ l, (zonesOverlap z x) := by
+  induction l <;> first | grind [overlapsAny] | grind (splits := 20) [overlapsAny, Option.isSome]
+theorem hasExactZone_gx (addr size : Nat) (l : List MmioZone) : hasExactZone addr size l = true ↔ ∃ x ∈ l, ((x.addr == addr && x.size == size)) := by
+  induction l <;> first | grind [hasExactZone] | grind (splits := 20) [hasExactZone, Option.isSome]
+theorem removeExactZone_gm (addr size : Nat) (l : List MmioZone) (x : MmioZone) (h : x ∈ removeExactZone addr size l) : x ∈ l := by
+  induction l <;> first | grind [removeExactZone] | grind (splits := 20) [removeExactZone, Option.isSome]
+theorem removeExactZone_gi (addr size : Nat) (l : List MmioZone) (x : MmioZone) : x ∈ removeExactZone addr size l ↔ x ∈ l ∧ ¬(x.addr == addr && x.size == size) := by
+  induction l <;> first | grind [removeExactZone] | grind (splits := 20) [removeExactZone, Option.isSome]
+theorem inAnyZone_gx (p : Nat) (l : List MmioZone) : inAnyZone p l = true ↔ ∃ x ∈ l, ((decide (x.addr ≤ p) && decide (p < x.addr + x.size))) := by
+  induction l <;> first | grind [inAnyZone] | grind (splits := 20) [inAnyZone, Option.isSome]
+theorem AllZonesPos_gp  (l : List MmioZone) (x : MmioZone) (h : AllZonesPos l) (hm : x ∈ l) : (0 < x.size) := by
+  induction l <;> first | grind [AllZonesPos] | grind (splits := 20) [AllZonesPos, Option.isSome]
+theorem overlapsAny_app_or (z : MmioZone) (l m : List MmioZone) : overlapsAny z (l ++ m) = (overlapsAny z l || overlapsAny z m) := by
+  induction l <;> first | grind [overlapsAny] | grind (splits := 20) [overlapsAny, Option.isSome]
+theorem hasExactZone_app_or (addr size : Nat) (l m : List MmioZone) : hasExactZone addr size (l ++ m) = (hasExactZone addr size l || hasExactZone addr size m) := by
+  induction l <;> first | grind [hasExactZone] | grind (splits := 20) [hasExactZone, Option.isSome]
+theorem inAnyZone_app_or (p : Nat) (l m : List MmioZone) : inAnyZone p (l ++ m) = (inAnyZone p l || inAnyZone p m) := by
+  induction l <;> first | grind [inAnyZone] | grind (splits := 20) [inAnyZone, Option.isSome]
+theorem removeExactZone_size_s_hh (addr size : Nat) (l : List MmioZone) : ((removeExactZone addr size l).map (·.size)).Sublist (l.map (·.size)) := by
+  induction l with
+  | nil => simp [removeExactZone]
+  | cons a0 t ih =>
+    simp only [removeExactZone, List.map_cons]; (repeat' split) <;> first | exact ih.cons _ | exact ih.cons₂ _ | exact List.sublist_cons_self _ _ | (simp_all; done) | (simp only [List.map_cons]; first | exact ih.cons₂ _ | (simp_all; done))
+--w87
+theorem oa (z : MmioZone) (l : List MmioZone) (h : overlapsAny z l = false) : ∀ x ∈ l, zonesOverlap z x = false := by
+  induction l with
+  | nil => simp
+  | cons a t ih => simp only [overlapsAny, Bool.or_eq_false_iff] at h; intro x hx; rcases List.mem_cons.1 hx with q | q
+                   · rw [q]; exact h.1
+                   · exact ih h.2 x q
+theorem rz (a n : Nat) (l : List MmioZone) (h : ∀ x ∈ l, ¬ (x.addr = a ∧ x.size = n)) : removeExactZone a n l = l := by
+  induction l with
+  | nil => rfl
+  | cons b t ih => simp only [removeExactZone]; rw [if_neg (by simpa using h b (by simp)), ih (fun x hx => h x (by simp [hx]))]
+theorem ln (a n : Nat) (l : List MmioZone) (h : PairwiseDisjointZones l) (hp : AllZonesPos l) (hk : hasExactZone a n l = true) : l.length = (removeExactZone a n l).length + 1 := by
+  induction l with
+  | nil => simp [hasExactZone] at hk
+  | cons b t ih =>
+    simp only [hasExactZone] at hk; simp only [removeExactZone]; split
+    · rename_i c; simp at c; rw [rz _ _ _ (fun x hx => ?_)]; · rfl
+      have q := h.1 x hx; have p := hp.1; intro e; simp [zonesOverlap] at q; omega
+    · rename_i c; simp only [Bool.not_eq_true] at c; rw [c, Bool.false_or] at hk; simp only [List.length_cons, ← ih h.2 hp.2 hk]
+--nohint rz
+
+theorem step_ok (s : CoalescedMmioState) (op : CoalescedMmioOp) (h : ValidCoalescedMmio s) : ValidCoalescedMmio (stepCoalescedMmio s op) := by
+  simp only [ValidCoalescedMmio] at h
+  cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> (first | exact h | ((try simp only [ValidCoalescedMmio]); (repeat' apply And.intro) <;> first | omega | grind [ValidCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln] | grind (splits := 20) [ValidCoalescedMmio, Option.isSome, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln] | (simp_all; done) | ((skip) <;> simp_all [Option.isSome] <;> grind [ValidCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]) | ((skip) <;> grind [ValidCoalescedMmio, Option.isSome, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]) | (simp_all [Option.isSome]; grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]) | grind (splits := 25) (ematch := 10) [ValidCoalescedMmio, Nat.div_mul_le_self, Nat.div_add_mod, Nat.mod_lt, List.length_take, List.length_drop, List.take_of_length_le, List.drop_eq_nil_of_le, Option.isSome, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+theorem run_ok (ops : List CoalescedMmioOp) : ∀ s, ValidCoalescedMmio s → ValidCoalescedMmio (runCoalescedMmio s ops) := by
+  induction ops with
+  | nil => intro s h; exact h
+  | cons a t ih => intro s h; exact ih _ (step_ok s a h)
+theorem init_ok (mz rc : Nat) : ValidCoalescedMmio (initCoalescedMmio mz rc) := by
+  first | (simp [ValidCoalescedMmio, initCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]; done) | grind [ValidCoalescedMmio, initCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln] | (simp [ValidCoalescedMmio, initCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]; omega)
+theorem reach_ok (mz rc : Nat) (ops : List CoalescedMmioOp) : ValidCoalescedMmio (runCoalescedMmio (initCoalescedMmio mz rc) ops) := run_ok ops _ (init_ok mz rc)
+grind_pattern reach_ok => runCoalescedMmio (initCoalescedMmio mz rc) ops
+
+end Autoprize
+open Autoprize in
+theorem solution : Autoprize.Statement := by
+  unfold Statement
+  repeat' (first | ((fail_if_success (with_reducible apply run_ok)); apply And.intro) | intro _)
+  · (with_reducible apply run_ok; first | (simp [ValidCoalescedMmio, initCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]; done) | grind [ValidCoalescedMmio, initCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln] | (simp [ValidCoalescedMmio, initCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]; omega))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepCoalescedMmio]) <;> (repeat' split) <;> first | rfl | grind [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]))
+  · grind [ValidCoalescedMmio, stepCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]
+  · grind [ValidCoalescedMmio, stepCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]
+  · (simp_all [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, initCoalescedMmio, stepCoalescedMmio, runCoalescedMmio, ValidCoalescedMmio, coalescedMmioWitnessTrace, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]; done)
+  · (simp_all [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, initCoalescedMmio, stepCoalescedMmio, runCoalescedMmio, ValidCoalescedMmio, coalescedMmioWitnessTrace, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]; done)
+  · (simp_all [zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, initCoalescedMmio, stepCoalescedMmio, runCoalescedMmio, ValidCoalescedMmio, coalescedMmioWitnessTrace, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]; done)
+  · grind [ValidCoalescedMmio, stepCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]
+  · grind [ValidCoalescedMmio, stepCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]
+  · grind [ValidCoalescedMmio, stepCoalescedMmio, zonesOverlap, overlapsAny, hasExactZone, removeExactZone, inAnyZone, AllZonesPos, PairwiseDisjointZones, AllZonesPos_mem, AllZonesPos_append, removeExactZone_len_le, removeExactZone_sub, AllZonesPos_removeExactZone_p, PairwiseDisjointZones_removeExactZone_p, AllZonesPos_cat, overlapsAny_gx, hasExactZone_gx, removeExactZone_gm, removeExactZone_gi, inAnyZone_gx, AllZonesPos_gp, overlapsAny_app_or, hasExactZone_app_or, inAnyZone_app_or, oa, ln]
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel

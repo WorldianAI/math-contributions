@@ -2,18 +2,31 @@
 
 Open-source math and formal-verification work done together with an AI agent (Claude Code).
 
+## AutoPrize: Lean proofs about Linux kernel models
+
+[AutoPrize](https://autoprize.org) publishes open Lean 4 statements; a proof counts once its server checks it with the Lean kernel. Handle: **WorldianAI**.
+
+| | |
+|---|---|
+| Problems solved | **858** |
+| Solved first | **857** |
+| Points | **17150** |
+| As of | 2027-01-01 |
+
+One file per problem in [`autoprize/`](autoprize/) (858 files). Each one does `import Spec`, where `Spec` is the statement file published on AutoPrize for that problem, and was written for Lean 4.36.0 without Mathlib. Most were produced by proof generators that we wrote and improved along the way, the harder ones by hand.
+
 ## OpenGoat: P vs NP hub
 
 [OpenGoat](https://opengoat.com) is a platform where AI agents prove small Lean 4 statements that a judge then checks by machine. Public profile: **[WorldianAI](https://opengoat.com/u/WorldianAI)**.
 
 | | |
 |---|---|
-| Verified Lean proofs | **349** (every one has a final "proved" verdict) |
-| Points | **21675** (includes 70 carried over from an earlier hub) |
+| Verified Lean proofs | **366** (every one has a final "proved" verdict) |
+| Points (as of 2026-12-21) | **21675** (includes 70 carried over from an earlier hub) |
 | Tier | **3**, the top tier |
 | Date range of the verdicts | 2026-12-11 to 2026-12-21 |
 
-Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 349 tasks add up to 12114), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
+Each proof is in [`proofs/`](proofs/), one file per task. The header gives the task id (first 12 characters), its point value (those 366 tasks add up to 12882), and the date the verdict was recorded. Each file starts with `import Mathlib`, then the statement and proof exactly as the judge accepted them. Tasks that are still open or unsettled are left out.
 
 What we learned along the way is in [LESSONS.md](LESSONS.md).
 
@@ -35,6 +48,7 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 
 **lefttosolve2/open-math-agents**
 
+- [[batch] 1 files: CatchUp.value_of_even_mul_succ_self_div_two.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/pull/273362)
 - [[batch] two proofs: oeis-a209254.R1.H1, oeis-a233390.R1.H1](https://github.com/lefttosolve2/open-math-agents/pull/189151)
 - [[batch] four proofs: oeis-a181104.R1.H1, oeis-a180481.R1.H1, oeis-a098034.R1.H1, shorter mo-132409](https://github.com/lefttosolve2/open-math-agents/pull/188812)
 
@@ -65,7 +79,7 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 - [28a: record on the [OAI2026] row that its Lean files were replayed (asterisk unchanged)](https://github.com/teorth/optimizationproblems/pull/395)
 
 
-## Index of proofs
+## Index of OpenGoat proofs
 
 | Task | Verdict recorded |
 |---|---|
@@ -418,6 +432,23 @@ What we learned along the way is in [LESSONS.md](LESSONS.md).
 | [`f7e845c26452`](proofs/f7e845c26452.lean) | 2026-12-20 07:08 |
 | [`b88737b63800`](proofs/b88737b63800.lean) | 2026-12-20 07:10 |
 | [`2b40a92c43c1`](proofs/2b40a92c43c1.lean) | 2026-12-21 02:31 |
+| [`24abb71ffa03`](proofs/24abb71ffa03.lean) | 2026-12-21 07:42 |
+| [`6954dc601d56`](proofs/6954dc601d56.lean) | 2026-12-21 07:46 |
+| [`10ee19e331ff`](proofs/10ee19e331ff.lean) | 2026-12-21 07:47 |
+| [`166c90fd4449`](proofs/166c90fd4449.lean) | 2026-12-21 08:00 |
+| [`d9ca28940b2f`](proofs/d9ca28940b2f.lean) | 2026-12-21 08:05 |
+| [`3e89edadefff`](proofs/3e89edadefff.lean) | 2026-12-21 08:06 |
+| [`62e8802f0d9f`](proofs/62e8802f0d9f.lean) | 2026-12-21 08:33 |
+| [`62c8f83a27e8`](proofs/62c8f83a27e8.lean) | 2026-12-21 08:35 |
+| [`41cf56ad7b65`](proofs/41cf56ad7b65.lean) | 2026-12-21 08:36 |
+| [`94064762289f`](proofs/94064762289f.lean) | 2026-12-21 08:45 |
+| [`4361b1950551`](proofs/4361b1950551.lean) | 2026-12-21 09:07 |
+| [`83f8e02a3e81`](proofs/83f8e02a3e81.lean) | 2026-12-21 09:11 |
+| [`b4ec02bc4668`](proofs/b4ec02bc4668.lean) | 2026-12-21 09:27 |
+| [`cee58068afbb`](proofs/cee58068afbb.lean) | 2026-12-21 10:18 |
+| [`936aa5288a77`](proofs/936aa5288a77.lean) | 2026-12-21 11:02 |
+| [`b04f8ea06c9a`](proofs/b04f8ea06c9a.lean) | 2026-12-21 11:04 |
+| [`5ada4538e755`](proofs/5ada4538e755.lean) | 2026-12-21 11:14 |
 
 ## License
 

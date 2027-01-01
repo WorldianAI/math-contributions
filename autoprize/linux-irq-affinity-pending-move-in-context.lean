@@ -1,0 +1,272 @@
+/-
+  AutoPrize (autoprize.org), problem linux-irq-affinity-pending-move-in-context
+  Accepted 2026-12-31, proof id 60130, first solver
+  `Spec` is the problem statement file published by AutoPrize.
+-/
+import Spec
+set_option linter.unusedSimpArgs false
+set_option linter.unusedVariables false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 4000
+namespace Autoprize
+theorem NoDupNat_append (l : List Nat) (a : Nat) (h : NoDupNat l) (h2 : a ∉ l) : NoDupNat (l ++ [a]) := by
+  induction l <;> first | grind [NoDupNat] | grind (splits := 20) [NoDupNat, Option.isSome]
+theorem NoDupNat_app (l : List Nat) (m : List Nat) (h : NoDupNat (l ++ m)) : NoDupNat l := by
+  induction l <;> first | grind [NoDupNat] | grind (splits := 20) [NoDupNat, Option.isSome]
+theorem NoDupNat_cat (l m : List Nat) : NoDupNat (l ++ m) ↔ NoDupNat l ∧ NoDupNat m ∧ ∀ x ∈ l, ∀ y ∈ m, x ≠ y := by
+  induction l <;> first | grind [NoDupNat] | grind (splits := 20) [NoDupNat, Option.isSome]
+theorem NoDupNat_nap (l m : List Nat) : NoDupNat (l ++ m) ↔ NoDupNat l ∧ NoDupNat m ∧ ∀ x ∈ l, x ∉ m := by
+  induction l <;> first | grind [NoDupNat] | grind (splits := 20) [NoDupNat, Option.isSome]
+theorem NoDupNat_nfi (p : Nat → Bool) (l : List Nat) (h : NoDupNat l) : NoDupNat (l.filter p) := by
+  induction l <;> first | grind [NoDupNat, List.mem_filter, List.filter_cons] | grind (splits := 20) [NoDupNat, List.mem_filter, List.filter_cons, Option.isSome]
+theorem NoDupNat_ner (x : Nat) (l : List Nat) (h : NoDupNat l) : NoDupNat (l.erase x) := by
+  induction l <;> first | grind [NoDupNat, List.erase_cons, List.mem_of_mem_erase] | grind (splits := 20) [NoDupNat, List.erase_cons, List.mem_of_mem_erase, Option.isSome]
+theorem NoDupNat_nfl (k : Nat) (l : List Nat) (h : NoDupNat l) (h2 : k ∈ l) : (l.filter (· != k)).length + 1 = l.length := by
+  induction l <;> first | grind [NoDupNat, List.filter_cons, List.filter_eq_self] | grind (splits := 20) [NoDupNat, List.filter_cons, List.filter_eq_self, Option.isSome]
+theorem removeNat_pm (k : Nat) (l : List Nat) (x : Nat) (h : x ∈ (removeNat k l).1) : x ∈ l := by
+  induction l <;> first | grind [removeNat] | grind (splits := 20) [removeNat, Option.isSome]
+theorem removeNat_pl (k : Nat) (l : List Nat) (h : (removeNat k l).2 = true) : (removeNat k l).1.length + 1 = l.length := by
+  induction l <;> first | grind [removeNat] | grind (splits := 20) [removeNat, Option.isSome]
+theorem removeNat_pf (k : Nat) (l : List Nat) (h : (removeNat k l).2 = false) : (removeNat k l).1 = l := by
+  induction l <;> first | grind [removeNat] | grind (splits := 20) [removeNat, Option.isSome]
+theorem NoDupNat_removeNat_pp (k : Nat) (l : List Nat) (h : NoDupNat l) : NoDupNat (removeNat k l).1 := by
+  induction l <;> first | grind [removeNat, NoDupNat, removeNat_pm] | grind (splits := 20) [removeNat, NoDupNat, removeNat_pm, Option.isSome]
+theorem NoDupNat_n_hh (l : List Nat) : (NoDupNat l) ↔ l.Nodup := by
+  induction l with
+  | nil => simp [NoDupNat]
+  | cons a0 t ih => first | (simp only [NoDupNat, List.nodup_cons, ih]; done) | grind [NoDupNat, List.nodup_cons]
+theorem njx_hh {α β : Type} (f : α → β) (l : List α) (h : (l.map f).Nodup) (x y : α) (hx : x ∈ l) (hy : y ∈ l) (e : f x = f y) : x = y := by
+  induction l with
+  | nil => simp at hx
+  | cons a t ih =>
+    rw [List.map_cons, List.nodup_cons] at h
+    rcases List.mem_cons.1 hx with g | g <;> rcases List.mem_cons.1 hy with k | k
+    · rw [g, k]
+    · exact absurd (by rw [← g, e]; exact List.mem_map_of_mem k) h.1
+    · exact absurd (by rw [← k, ← e]; exact List.mem_map_of_mem g) h.1
+    · exact ih h.2 g k
+theorem removeNat_xs_hh (x0 : Nat) (l : List Nat) (h : (removeNat x0 l).2 = true) : ∃ x a b, l = a ++ x :: b ∧ (removeNat x0 l).1 = a ++ b ∧ (x == x0) := by
+  induction l with
+  | nil => simp [removeNat] at h
+  | cons a0 t ih =>
+    simp only [removeNat] at h ⊢
+    first
+    | (split at h
+       · rename_i c; first | (cases h; exact ⟨[], t, rfl, by simp_all, by simp_all⟩) | exact ⟨a0, [], t, rfl, by simp_all, by simp_all⟩ | (simp_all; done)
+       · rename_i c
+         first
+         | (obtain ⟨a, b, h1, h2, h3⟩ := ih h; exact ⟨a0 :: a, b, by rw [h1]; rfl, by simp_all, h3⟩)
+         | (obtain ⟨y, a, b, h1, h2, h3⟩ := ih h; exact ⟨y, a0 :: a, b, by rw [h1]; rfl, by simp_all, h3⟩)
+         | (split at h
+            · cases h
+            · rename_i e; cases h; obtain ⟨a, b, h1, h2, h3⟩ := ih _ e; exact ⟨a0 :: a, b, by rw [h1]; rfl, by rw [h2]; rfl, h3⟩)
+         | (simp only [Option.map_eq_some_iff, Prod.mk.injEq] at h; obtain ⟨⟨u, v⟩, e, e1, e2⟩ := h; subst e1; subst e2; obtain ⟨a, b, h1, h2, h3⟩ := ih _ e; exact ⟨a0 :: a, b, by rw [h1]; rfl, by rw [h2]; rfl, h3⟩))
+    | grind
+theorem removeNat_xl (x0 : Nat) (l : List Nat) (h : (removeNat x0 l).2 = true) : (removeNat x0 l).1.length + 1 = l.length := by
+  obtain ⟨x, a, b, h1, h2, h3⟩ := removeNat_xs_hh (h := h)
+  rw [h2, h1]; simp only [List.length_append, List.length_cons]; omega
+theorem removeNat_xu (x0 : Nat) (l : List Nat) (h : (removeNat x0 l).2 = true) (y : Nat) (hy : y ∈ (removeNat x0 l).1) : y ∈ l := by
+  obtain ⟨x, a, b, h1, h2, h3⟩ := removeNat_xs_hh (h := h)
+  rw [h2] at hy; rw [h1]; simp only [List.mem_append, List.mem_cons] at *; rcases hy with g | g <;> simp [g]
+theorem removeNat_xv (x0 : Nat) (l : List Nat) (h : (removeNat x0 l).2 = true) (y : Nat) (hy : y ∈ l) (hc : ¬ (y == x0)) : y ∈ (removeNat x0 l).1 := by
+  obtain ⟨x, a, b, h1, h2, h3⟩ := removeNat_xs_hh (h := h)
+  rw [h1] at hy; rw [h2]; simp only [List.mem_append, List.mem_cons] at *; rcases hy with g | g | g
+  · exact Or.inl g
+  · subst g; exact absurd h3 hc
+  · exact Or.inr g
+theorem NoDupNat_dm_hh (a : List Nat) (x : Nat) (b : List Nat) (h : NoDupNat (a ++ x :: b)) : NoDupNat (a ++ b) := by
+  induction a with
+  | nil => simp only [List.nil_append] at *; first | (simp only [NoDupNat] at h; exact h.2) | (cases b <;> grind [NoDupNat]) | grind [NoDupNat]
+  | cons c a ih => simp only [List.cons_append] at *; first | (simp only [NoDupNat] at h ⊢; exact ⟨fun y hy => h.1 y (by simp only [List.mem_append, List.mem_cons] at *; rcases hy with g | g <;> simp [g]), ih h.2⟩) | (cases a <;> cases b <;> simp only [List.nil_append, List.cons_append, NoDupNat] at * <;> grind [NoDupNat]) | grind [NoDupNat]
+theorem NoDupNat_removeNat_xq (x0 : Nat) (l : List Nat) (h : (removeNat x0 l).2 = true) (hn : NoDupNat l) : NoDupNat (removeNat x0 l).1 := by
+  obtain ⟨x, a, b, h1, h2, h3⟩ := removeNat_xs_hh (h := h)
+  rw [h2]; rw [h1] at hn; exact NoDupNat_dm_hh _ _ _ hn
+theorem removeNat_xz (x0 : Nat) (l : List Nat) (h : (removeNat x0 l).2 = false) : (removeNat x0 l).1 = l := by
+  induction l with
+  | nil => simp [removeNat]
+  | cons a0 t ih => simp only [removeNat] at h ⊢; split <;> simp_all
+--auto
+
+
+set_option maxHeartbeats 0 in
+theorem step_ok (s : IrqMigState) (op : IrqMigOp) (h : ValidIrqMig s) : ValidIrqMig (stepIrqMig s op) := by
+  simp only [ValidIrqMig] at h
+  cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> (first | exact h | ((try simp only [ValidIrqMig]); (repeat' apply And.intro)))
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · omega
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · grind []
+  · grind []
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · grind []
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · (simp_all [Option.isSome]; done)
+  · grind [NoDupNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl]
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · grind []
+  · omega
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · omega
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · omega
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · omega
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · omega
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · omega
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · grind [removeNat, removeNat_pm, removeNat_pl, removeNat_pf, removeNat_xl, removeNat_xu, removeNat_xv, removeNat_xz]
+  · omega
+theorem run_ok (ops : List IrqMigOp) : ∀ s, ValidIrqMig s → ValidIrqMig (runIrqMig s ops) := by
+  induction ops with
+  | nil => intro s h; exact h
+  | cons a t ih => intro s h; exact ih _ (step_ok s a h)
+theorem init_ok  : ValidIrqMig (initIrqMig ) := by
+  first | (simp [ValidIrqMig, initIrqMig, NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done) | grind [ValidIrqMig, initIrqMig, NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz] | (simp [ValidIrqMig, initIrqMig, NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; omega)
+theorem reach_ok  (ops : List IrqMigOp) : ValidIrqMig (runIrqMig (initIrqMig ) ops) := run_ok ops _ (init_ok )
+grind_pattern reach_ok => runIrqMig (initIrqMig ) ops
+
+end Autoprize
+open Autoprize in
+theorem solution : Autoprize.Statement := by
+  unfold Statement
+  repeat' (first | ((fail_if_success (with_reducible apply run_ok)); apply And.intro) | intro _)
+  · (with_reducible apply run_ok; first | (simp [ValidIrqMig, initIrqMig, NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done) | grind [ValidIrqMig, initIrqMig, NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz] | (simp [ValidIrqMig, initIrqMig, NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; omega))
+  · (simp_all [NoDupNat, removeNat, initIrqMig, stepIrqMig, runIrqMig, ValidIrqMig, irqMigWitnessTrace, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done)
+  · (simp_all [NoDupNat, removeNat, initIrqMig, stepIrqMig, runIrqMig, ValidIrqMig, irqMigWitnessTrace, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done)
+  · (simp_all [NoDupNat, removeNat, initIrqMig, stepIrqMig, runIrqMig, ValidIrqMig, irqMigWitnessTrace, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done)
+  · (simp_all [NoDupNat, removeNat, initIrqMig, stepIrqMig, runIrqMig, ValidIrqMig, irqMigWitnessTrace, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done)
+  · (simp_all [NoDupNat, removeNat, initIrqMig, stepIrqMig, runIrqMig, ValidIrqMig, irqMigWitnessTrace, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done)
+  · (simp_all [NoDupNat, removeNat, initIrqMig, stepIrqMig, runIrqMig, ValidIrqMig, irqMigWitnessTrace, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done)
+  · (simp_all [NoDupNat, removeNat, initIrqMig, stepIrqMig, runIrqMig, ValidIrqMig, irqMigWitnessTrace, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]; done)
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | rfl | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | rfl | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | rfl | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | rfl | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]))
+  · (rename_i s ops; induction ops generalizing s with
+       | nil => first | exact Nat.le_refl _ | rfl
+       | cons op t ih => first
+         | (refine Nat.le_trans ?_ (ih _); cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | exact Nat.le_refl _ | exact Nat.le_add_right _ _ | (dsimp only; omega) | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz])
+         | (refine Eq.trans (ih _) ?_; cases op <;> (try simp only [stepIrqMig]) <;> (repeat' split) <;> first | rfl | grind [NoDupNat, removeNat, NoDupNat_append, NoDupNat_app, NoDupNat_cat, NoDupNat_nap, NoDupNat_nfi, NoDupNat_ner, NoDupNat_nfl, removeNat_pm, removeNat_pl, removeNat_pf, NoDupNat_removeNat_pp, removeNat_xl, removeNat_xu, removeNat_xv, NoDupNat_removeNat_xq, removeNat_xz]))
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
